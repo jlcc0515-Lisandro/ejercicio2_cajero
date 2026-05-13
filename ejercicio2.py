@@ -13,12 +13,20 @@ while opcion != 4:
         historial = historial + [f"consulta de saldo: ${saldo}"]
     elif opcion == 2:
         dinero = float(input("dinero a depositar: "))
-        saldo += dinero
-        historial = historial + [f"deposito: +${dinero}"]
+        if dinero > 0:
+            saldo += dinero
+            historial = historial + [f"deposito: +${dinero}"]
+            print("deposito exitoso.")
+        else:
+            print("monto invalido.")
     elif opcion == 3:
         dinero = float(input("dinero a retirar: "))
-        saldo -= dinero
-        historial = historial + [f"retiro: -${dinero}"]
+        if dinero <= saldo and dinero > 0:
+            saldo -= dinero
+            historial = historial + [f"retiro: -${dinero}"]
+            print("retiro exitoso.")
+        else:
+            print("saldo insuficiente o monto invalido.")
 
 print("\n--- Resumen de movimientos ---")
 for movimiento in historial:
